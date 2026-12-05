@@ -1,2 +1,4 @@
 e542515560e5d14c9eeb813b060cbd13a0bcb0af0a56b8b27b7bbf677df215af  RouteLens-0.1.1-arm64-v8a.apk
 c9beb4af3ced7a045ca59b3d2a586b70fb9e1afd199e7e50a42e1408efb63d6b  RouteLens-0.1.1-armeabi-v7a.apk
+48fdbac13ec3b605924f654fe9ad06cf0b31fef68848e93e5d342c7769d74bd8  RouteLens-0.1.2-arm64-v8a.apk
+c408ff5976581f43ac99f3e7e9b0892956258a140b86fe5e4ca760f5f59ab408  RouteLens-0.1.2-armeabi-v7a.apk

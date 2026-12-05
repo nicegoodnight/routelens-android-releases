@@ -29,6 +29,10 @@
 
 ## 下载与安装
 
+电脑上查看本页时，可用 Android 手机扫码打开安装页：
+
+<img src="assets/install-qr.png" width="200" height="200" alt="扫码打开路镜 Android 安装页">
+
 1. 用 Android 手机浏览器打开 [手机安装页](https://nicegoodnight.github.io/routelens-android-releases/)，或点击 [直接下载 RouteLens.apk](https://github.com/nicegoodnight/routelens-android-releases/releases/latest/download/RouteLens.apk)。
 2. 下载完成后打开 APK；如系统提示，在设置中允许当前浏览器或文件管理器“安装未知应用”。
 3. 安装并打开路镜，导入自己的节点 URI 或 HTTPS 订阅，选择节点与路由模式。

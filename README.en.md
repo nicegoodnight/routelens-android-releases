@@ -17,6 +17,10 @@ RouteLens combines proxy node imports, HTTPS subscriptions, TCP connection check
 
 ## Install
 
+Scan this QR code with your Android phone to open the install page:
+
+<img src="assets/install-qr.png" width="200" height="200" alt="QR code for the RouteLens Android install page">
+
 Requires **Android 8.0 or later**. The universal APK includes arm64-v8a, armeabi-v7a and x86_64. HarmonyOS NEXT cannot directly install this Android APK.
 
 1. Open the [install page](https://nicegoodnight.github.io/routelens-android-releases/) on your Android device or [download RouteLens.apk](https://github.com/nicegoodnight/routelens-android-releases/releases/latest/download/RouteLens.apk).

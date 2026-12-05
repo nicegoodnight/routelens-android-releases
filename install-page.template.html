@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安装${title} · Android APK 下载</title>
+<meta name="description" content="路镜 RouteLens Android 代理客户端，基于 sing-box，提供节点管理、HTTPS 订阅与规则分流。Android 8.0+，需自备节点或订阅。">
+<style>
+:root{color-scheme:light dark;font:16px/1.65 system-ui,sans-serif;background:#f2f6fa;color:#173044}body{margin:0;padding:24px 18px}main{max-width:640px;margin:0 auto;background:#fff;padding:28px;border:1px solid #d5e0ea;border-radius:18px}h1{font-size:26px;line-height:1.3;margin:0 0 14px}h2{font-size:19px;margin-top:28px}a{color:#0758c5;overflow-wrap:anywhere}.button{display:block;padding:14px 18px;margin:12px 0;border-radius:10px;background:#0758c5;color:#fff;text-align:center;font-weight:650;text-decoration:none;min-height:24px}.secondary{background:#edf4ff;color:#17497e;border:1px solid #bed2ec}button{font:inherit;cursor:pointer;border:1px solid #aabbd0;border-radius:8px;background:transparent;color:inherit;padding:10px 14px;min-height:44px}.notice{padding:14px;background:#fff5dc;border:1px solid #dbc38a;border-radius:10px}#download-status{min-height:52px;padding:14px;background:#eef5fb;border-radius:10px}.small{font-size:14px;color:#44586e}input{box-sizing:border-box;width:100%;padding:10px;font:inherit;color:inherit;background:transparent;border:1px solid #aabbd0;border-radius:7px}li{margin-bottom:9px}@media(prefers-color-scheme:dark){:root{background:#101c29;color:#e5edf7}main{background:#18283a;border-color:#384b60}a{color:#9dc7ff}.button{background:#8bb9fa;color:#102438}.secondary,#download-status{background:#233a50;color:#dceaff}.notice{background:#3c321b;border-color:#827042}.small{color:#bdc9d7}}@media(max-width:380px){main{padding:20px}}
+</style>
+</head>
+<body>
+<main>
+<h1>${title} · Android 下载</h1>
+<p>版本 ${version} · Android 8.0+ · 开发预览版</p>
+<p>管理节点、HTTPS 订阅与规则分流。需要自备可用节点或订阅，不含免费线路。</p>
+${phone_downloads}
+<a class="button ${universal_class}" id="install" data-download href="${apk_url}" target="_blank" rel="noopener">GitHub 通用 APK 下载</a>
+<p class="small">通用包支持 arm64-v8a、armeabi-v7a、x86_64。GitHub 下载需跳转到附件域名；当前网络若返回 Forbidden 或超时，请使用上方本站下载（如有）。</p>
+<p id="download-status" role="status" aria-live="polite">点击按钮后由浏览器处理下载。本页不会自动跳转；网页无法直接确认浏览器下载是否完成。</p>
+<button type="button" id="copy-download">复制下载地址</button>
+<button type="button" id="check-download">检测下载连接</button>
+<p id="check-status" role="status" aria-live="polite"></p>
+<div id="copy-fallback" hidden><label for="download-url">无法自动复制，请长按下方地址复制</label><input id="download-url" readonly></div>
+<div class="notice"><strong>点了下载仍无反应？</strong><ol><li>打开浏览器菜单中的“下载管理”，检查是否已创建任务或被安全提示暂停。</li><li>若显示“网络出错”“Forbidden”或“Access to this site has been restricted”，说明下载站访问失败；重复扫码不会改变网络可达性。</li><li>微信、QQ 等内置浏览器可能拦截 APK，请从菜单选择“在浏览器中打开”。系统浏览器若仍失败，可复制地址到 Chrome 对照测试。</li><li>网站连接失败时可换 Wi-Fi / 其他网络，或使用维护者提供的独立下载站。本页不能保证所有运营商网络都能访问 GitHub 或 github.io。</li></ol></div>
+<h2>下载安装之后</h2>
+<ol><li>下载完成后打开 APK。需要时允许当前浏览器或文件管理器“安装未知应用”。</li><li>安装后导入自己的节点或订阅，连接时确认 Android 系统 VPN 授权。</li></ol>
+<p>请下载 APK；GitHub 自动生成的 Source code 压缩包不能安装到手机。应用包含 Firebase 分析与崩溃采集，以及可选第三方服务推广入口。</p>
+<p><a href="${release_url}">版本记录与校验文件</a> · <a href="${repo_url}#readme">完整说明</a> · <a href="${repo_url}/issues">问题反馈</a></p>
+</main>
+<script>
+(function () {
+  const links = Array.from(document.querySelectorAll('[data-download]'));
+  const preferred = document.querySelector('[data-primary]') || document.getElementById('install');
+  const status = document.getElementById('download-status');
+  links.forEach(function (link) {
+    link.addEventListener('click', function () {
+      status.textContent = '已请求浏览器下载，不代表已下载完成。请查看“下载管理”或系统下载通知；若新页面报错，请返回并尝试其他入口。';
+    });
+  });
+  document.getElementById('copy-download').addEventListener('click', async function () {
+    try {
+      if (!navigator.clipboard) throw new Error('clipboard unavailable');
+      await navigator.clipboard.writeText(preferred.href);
+      status.textContent = '下载地址已复制。可粘贴到其他浏览器打开。';
+    } catch (error) {
+      document.getElementById('copy-fallback').hidden = false;
+      const field = document.getElementById('download-url');
+      field.value = preferred.href; field.focus(); field.select();
+      status.textContent = '请长按地址复制，或手动选择下方下载链接。';
+    }
+  });
+  document.getElementById('check-download').addEventListener('click', async function () {
+    const button = this;
+    const output = document.getElementById('check-status');
+    if (new URL(preferred.href).origin !== location.origin) {
+      output.textContent = 'GitHub 附件跨域限制网页检测，请点击下载后查看浏览器反馈。'; return;
+    }
+    button.disabled = true;
+    output.textContent = '正在检查本站下载入口（最多等待 12 秒）…';
+    const controller = new AbortController();
+    const timer = setTimeout(function () { controller.abort(); }, 12000);
+    try {
+      const response = await fetch(preferred.href, { method: 'HEAD', cache: 'no-store', signal: controller.signal });
+      if (!response.ok || (response.headers.get('content-type') || '').includes('text/html')) throw new Error('HTTP ' + response.status);
+      output.textContent = '本站下载入口响应正常。请点击下载，并到浏览器“下载管理”查看实际进度。';
+    } catch (error) {
+      output.textContent = '当前网络无法确认本站下载可用。请尝试其他网络或独立下载站；检测结果不代表安装包已下载。';
+    } finally {
+      clearTimeout(timer); button.disabled = false;
+    }
+  });
+}());
+</script>
+</body>
+</html>

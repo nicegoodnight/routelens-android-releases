@@ -10,9 +10,15 @@
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#系统要求)
 [![下载 APK](https://img.shields.io/badge/下载-Android_APK-1769E0)](https://github.com/nicegoodnight/routelens-android-releases/releases/latest/download/RouteLens.apk)
 
-**[64 位手机本站下载](https://nicegoodnight.github.io/routelens-android-releases/downloads/RouteLens-0.1.1-arm64-v8a.apk)** · **[GitHub 通用 APK](https://github.com/nicegoodnight/routelens-android-releases/releases/latest/download/RouteLens.apk)** · **[手机安装页](https://nicegoodnight.github.io/routelens-android-releases/)** · [历史版本](https://github.com/nicegoodnight/routelens-android-releases/releases) · [问题反馈](https://github.com/nicegoodnight/routelens-android-releases/issues) · [English](README.en.md)
+**[64 位手机本站下载](https://nicegoodnight.github.io/routelens-android-releases/downloads/RouteLens-0.1.3-arm64-v8a.apk)** · **[GitHub 通用 APK](https://github.com/nicegoodnight/routelens-android-releases/releases/latest/download/RouteLens.apk)** · **[手机安装页](https://nicegoodnight.github.io/routelens-android-releases/)** · [历史版本](https://github.com/nicegoodnight/routelens-android-releases/releases) · [问题反馈](https://github.com/nicegoodnight/routelens-android-releases/issues) · [English](README.en.md)
 
-> 当前为 0.1.1 开发预览版。路镜是连接工具，需要自行准备可用节点或订阅；下载安装包不包含免费线路或服务套餐。本仓库用于 Android 安装包分发与使用说明，不是完整应用源码仓库。
+> 当前为 0.1.3 开发预览版。路镜是连接工具，需要自行准备可用节点或订阅；下载安装包不包含免费线路或服务套餐。本仓库用于 Android 安装包分发与使用说明，不是完整应用源码仓库。
+
+## 本次更新 · 0.1.3
+
+- 修复服务页订阅弹窗漏识别、关闭后重开及重新进入服务页不能再次导入的问题。
+- 修复连接节点选中状态不同步；切换后展开所在分组，将选中节点置顶并滚动到顶部。
+- 验证：92 项 JVM 测试、4 项模拟器 UI 测试、4 项网页扫描测试及 lintDebug 通过；真实账户在线导入仍需复测。
 
 ## 功能介绍
 
@@ -33,7 +39,7 @@
 
 <img src="assets/install-qr.png" width="200" height="200" alt="扫码打开路镜 Android 安装页">
 
-若 GitHub 下载显示 Forbidden 或连接中断，可使用 [64 位手机版本站下载](https://nicegoodnight.github.io/routelens-android-releases/downloads/RouteLens-0.1.1-arm64-v8a.apk) 或 [32 位旧手机版本站下载](https://nicegoodnight.github.io/routelens-android-releases/downloads/RouteLens-0.1.1-armeabi-v7a.apk)，与官方 0.1.1 同签名。本站也可能受网络影响，不保证所有网络可达。
+若 GitHub 下载显示 Forbidden 或连接中断，可使用 [64 位手机版本站下载](https://nicegoodnight.github.io/routelens-android-releases/downloads/RouteLens-0.1.3-arm64-v8a.apk) 或 [32 位旧手机版本站下载](https://nicegoodnight.github.io/routelens-android-releases/downloads/RouteLens-0.1.3-armeabi-v7a.apk)，与官方 0.1.3 同签名。本站也可能受网络影响，不保证所有网络可达。
 
 1. 用 Android 手机浏览器打开 [手机安装页](https://nicegoodnight.github.io/routelens-android-releases/)，或点击 [直接下载 RouteLens.apk](https://github.com/nicegoodnight/routelens-android-releases/releases/latest/download/RouteLens.apk)。
 2. 下载完成后打开 APK；如系统提示，在设置中允许当前浏览器或文件管理器“安装未知应用”。
@@ -41,6 +47,8 @@
 4. 点击连接，阅读并确认 Android 系统 VPN 授权。其他 VPN 应用可能与本连接冲突。
 
 **在 GitHub Releases 页面请下载 Assets 中的 `RouteLens.apk`。`Source code (zip)` 和 `Source code (tar.gz)` 是分发仓库的文件快照，不能安装到手机。**
+
+安装页和仓库二维码使用固定地址，更新后原二维码仍可打开最新版安装页；每个版本的 APK 直链不同。iOS 和 Android 各有独立安装页及二维码。
 
 升级时直接安装新 APK。同一签名且版本号更高时通常可以覆盖升级；不要为了解决升级问题先卸载，以免丢失本地配置。安装包较大，建议使用 Wi-Fi 下载。
 
@@ -67,7 +75,7 @@
 
 ## 隐私与第三方服务
 
-节点凭据、订阅地址和可选 Webshare API Key 的主配置在本机加密保存。0.1.1 已禁用内核配置诊断快照，并清理旧快照及相关诊断报告；配置预览默认脱敏。运行时连接仍需使用凭据，不能防止 Root 或运行时注入读取，用户主动复制或分享的凭据也不属于加密存储范围。订阅刷新会连接对应订阅服务器，VPN 连接会连接你选择的节点，Webshare 查询会访问其官方 API。
+节点凭据、订阅地址和可选 Webshare API Key 的主配置在本机加密保存。0.1.3 已禁用内核配置诊断快照，并清理旧快照及相关诊断报告；配置预览默认脱敏。运行时连接仍需使用凭据，不能防止 Root 或运行时注入读取，用户主动复制或分享的凭据也不属于加密存储范围。订阅刷新会连接对应订阅服务器，VPN 连接会连接你选择的节点，Webshare 查询会访问其官方 API。
 
 应用接入 Firebase Analytics 与 Crashlytics，用于使用情况分析及崩溃诊断；当前包含自动采集及服务页相关固定事件。应用自行上报的这些事件不包含订阅地址、节点密码、网站 Cookie、订单金额或流量内容。**本应用包含统计与崩溃采集，不能理解为零数据收集。**
 

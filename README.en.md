@@ -17,7 +17,7 @@ RouteLens combines proxy node imports, HTTPS subscriptions, TCP connection check
 
 ## Install
 
-If GitHub asset downloads fail, try the installation site’s [64-bit phone APK](https://nicegoodnight.github.io/routelens-android-releases/downloads/RouteLens-0.1.1-arm64-v8a.apk) or [32-bit phone APK](https://nicegoodnight.github.io/routelens-android-releases/downloads/RouteLens-0.1.1-armeabi-v7a.apk). Both have the official 0.1.1 signing certificate. Availability still depends on your network.
+If GitHub asset downloads fail, try the installation site’s [64-bit phone APK](https://nicegoodnight.github.io/routelens-android-releases/downloads/RouteLens-0.1.3-arm64-v8a.apk) or [32-bit phone APK](https://nicegoodnight.github.io/routelens-android-releases/downloads/RouteLens-0.1.3-armeabi-v7a.apk). Both have the official 0.1.3 signing certificate. Availability still depends on your network.
 
 Scan this QR code with your Android phone to open the install page:
 
@@ -35,11 +35,11 @@ For updates, install the newer APK over the existing app when its signing key ma
 
 ## Preview status
 
-Version 0.1.1 is a development preview. Real-device protocol handshakes, DNS leaks, network changes, reconnection and vendor-specific background behavior require further validation. Real Tailscale login and traffic remain unverified. Independent background subscription refresh and full diagnostics are not implemented; expired subscriptions are checked when the main screen resumes.
+Version 0.1.3 is a development preview. Real-device protocol handshakes, DNS leaks, network changes, reconnection and vendor-specific background behavior require further validation. Real Tailscale login and traffic remain unverified. Independent background subscription refresh and full diagnostics are not implemented; expired subscriptions are checked when the main screen resumes.
 
 ## Privacy and third-party services
 
-Subscription refreshes contact your subscription server, VPN connections contact your selected node, and optional Webshare usage queries contact its official API. Credentials and the optional Webshare API Key are encrypted in the main saved configuration. Version 0.1.1 disables core configuration snapshots and removes legacy snapshots and associated diagnostic reports. Runtime connections still require credentials; this does not prevent root or runtime injection from reading them, nor protect user-initiated plaintext copies or shares.
+Subscription refreshes contact your subscription server, VPN connections contact your selected node, and optional Webshare usage queries contact its official API. Credentials and the optional Webshare API Key are encrypted in the main saved configuration. Version 0.1.3 disables core configuration snapshots and removes legacy snapshots and associated diagnostic reports. Runtime connections still require credentials; this does not prevent root or runtime injection from reading them, nor protect user-initiated plaintext copies or shares.
 
 The app includes **Firebase Analytics and Crashlytics**, with automatic collection and fixed service-page events for usage analysis and crash diagnosis. The app's custom events do not include subscription URLs, node passwords, website cookies, order amounts or traffic contents. This is not a zero-data-collection app.
 
@@ -56,3 +56,9 @@ Share the [repository](https://github.com/nicegoodnight/routelens-android-releas
 RouteLens is licensed under GPL-3.0-or-later; see [LICENSE](LICENSE). See the [sing-box license](THIRD_PARTY/sing-box-LICENSE.txt) and [upstream project](https://github.com/SagerNet/sing-box) for the core. Rule data comes from [sing-geosite](https://github.com/SagerNet/sing-geosite), [sing-geoip](https://github.com/SagerNet/sing-geoip) and their upstream sources.
 
 This is an APK distribution repository, not the complete application source repository. Contact the maintainer through Issues for source availability and licensing questions.
+
+## Update 0.1.3
+
+Fixes missed subscription address dialogs and repeated import after reopening a dialog or returning to the service page. Synchronizes the selected node after automatic VPN switches, expands its group and scrolls to the selected node at the top. Verified with 92 JVM tests, 4 emulator UI tests, 4 scanner tests and lintDebug. Live account import still needs verification.
+
+The repository QR links to the stable Android install page; it remains usable for later releases. Version-specific APK links change. iOS uses its own page and QR.

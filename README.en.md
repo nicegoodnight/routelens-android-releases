@@ -12,7 +12,7 @@ RouteLens combines proxy node imports, HTTPS subscriptions, TCP connection check
 - Import HTTPS subscriptions containing plain URI lists, Base64 URI lists or Clash YAML `proxies`. This does not imply full support for every Clash / mihomo configuration field.
 - Search and group nodes, refresh subscriptions and measure TCP connection time. TCP latency is not a throughput test or a proxy authentication check.
 - Use rule-based routing, global proxy or direct mode, with custom domain rules and a UDP forwarding toggle.
-- Store node credentials and subscription URLs locally with Android Keystore AES-GCM encryption; Android automatic backup is disabled.
+- Encrypt the main saved configuration using the system keystore; automatic backup is disabled and configuration previews redact sensitive fields.
 - Follow the in-app video guide and import subscriptions from supported provider dialogs; use manual import for other sources.
 
 ## Install
@@ -33,11 +33,11 @@ For updates, install the newer APK over the existing app when its signing key ma
 
 ## Preview status
 
-Version 0.1.0 is a development preview. Real-device protocol handshakes, DNS leaks, network changes, reconnection and vendor-specific background behavior require further validation. Real Tailscale login and traffic remain unverified. Independent background subscription refresh and full diagnostics are not implemented; expired subscriptions are checked when the main screen resumes.
+Version 0.1.1 is a development preview. Real-device protocol handshakes, DNS leaks, network changes, reconnection and vendor-specific background behavior require further validation. Real Tailscale login and traffic remain unverified. Independent background subscription refresh and full diagnostics are not implemented; expired subscriptions are checked when the main screen resumes.
 
 ## Privacy and third-party services
 
-Subscription refreshes contact your subscription server, VPN connections contact your selected node, and optional Webshare usage queries contact its official API. Credentials and the optional Webshare API Key are stored encrypted on the device.
+Subscription refreshes contact your subscription server, VPN connections contact your selected node, and optional Webshare usage queries contact its official API. Credentials and the optional Webshare API Key are encrypted in the main saved configuration. Version 0.1.1 disables core configuration snapshots and removes legacy snapshots and associated diagnostic reports. Runtime connections still require credentials; this does not prevent root or runtime injection from reading them, nor protect user-initiated plaintext copies or shares.
 
 The app includes **Firebase Analytics and Crashlytics**, with automatic collection and fixed service-page events for usage analysis and crash diagnosis. The app's custom events do not include subscription URLs, node passwords, website cookies, order amounts or traffic contents. This is not a zero-data-collection app.
 

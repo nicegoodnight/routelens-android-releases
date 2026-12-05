@@ -12,7 +12,7 @@
 
 **[立即下载 APK](https://github.com/nicegoodnight/routelens-android-releases/releases/latest/download/RouteLens.apk)** · **[手机安装页](https://nicegoodnight.github.io/routelens-android-releases/)** · [历史版本](https://github.com/nicegoodnight/routelens-android-releases/releases) · [问题反馈](https://github.com/nicegoodnight/routelens-android-releases/issues) · [English](README.en.md)
 
-> 当前为 0.1.0 开发预览版。路镜是连接工具，需要自行准备可用节点或订阅；下载安装包不包含免费线路或服务套餐。本仓库用于 Android 安装包分发与使用说明，不是完整应用源码仓库。
+> 当前为 0.1.1 开发预览版。路镜是连接工具，需要自行准备可用节点或订阅；下载安装包不包含免费线路或服务套餐。本仓库用于 Android 安装包分发与使用说明，不是完整应用源码仓库。
 
 ## 功能介绍
 
@@ -23,7 +23,7 @@
 | 节点管理 | 节点搜索与分组、订阅刷新、TCP 建连耗时检测；TCP 耗时不代表实际网速或协议握手成功 |
 | 连接与分流 | 基于 sing-box Libbox 与 Android VpnService，提供规则分流、全局代理、全部直连、自定义域名规则和 UDP 转发开关 |
 | 国内直连 | 规则模式支持国内域名 / IP、局域网及部分国内视频应用直连；连接效果受规则、节点与网络影响 |
-| 本地凭据保护 | 节点凭据和订阅地址由 Android Keystore AES-GCM 加密存储，关闭 Android 自动备份 |
+| 本地凭据保护 | 用户主配置使用系统密钥库加密保存，关闭自动备份；配置预览默认脱敏 |
 | 服务使用引导 | 提供应用内操作视频；支持已适配服务商订阅弹窗的自动导入，其他来源可手动导入 |
 | 账号用量 | 支持订阅返回的用量信息；可选配置 Webshare API Key 查询账号用量 |
 
@@ -65,7 +65,7 @@
 
 ## 隐私与第三方服务
 
-节点凭据、订阅地址和可选 Webshare API Key 在本机加密保存。订阅刷新会连接对应订阅服务器，VPN 连接会连接你选择的节点，Webshare 查询会访问其官方 API。
+节点凭据、订阅地址和可选 Webshare API Key 的主配置在本机加密保存。0.1.1 已禁用内核配置诊断快照，并清理旧快照及相关诊断报告；配置预览默认脱敏。运行时连接仍需使用凭据，不能防止 Root 或运行时注入读取，用户主动复制或分享的凭据也不属于加密存储范围。订阅刷新会连接对应订阅服务器，VPN 连接会连接你选择的节点，Webshare 查询会访问其官方 API。
 
 应用接入 Firebase Analytics 与 Crashlytics，用于使用情况分析及崩溃诊断；当前包含自动采集及服务页相关固定事件。应用自行上报的这些事件不包含订阅地址、节点密码、网站 Cookie、订单金额或流量内容。**本应用包含统计与崩溃采集，不能理解为零数据收集。**
 

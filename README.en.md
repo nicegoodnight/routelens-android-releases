@@ -17,6 +17,8 @@ RouteLens combines proxy node imports, HTTPS subscriptions, TCP connection check
 
 ## Install
 
+If GitHub asset downloads fail, try the installation site’s [64-bit phone APK](https://nicegoodnight.github.io/routelens-android-releases/downloads/RouteLens-0.1.1-arm64-v8a.apk) or [32-bit phone APK](https://nicegoodnight.github.io/routelens-android-releases/downloads/RouteLens-0.1.1-armeabi-v7a.apk). Both have the official 0.1.1 signing certificate. Availability still depends on your network.
+
 Scan this QR code with your Android phone to open the install page:
 
 <img src="assets/install-qr.png" width="200" height="200" alt="QR code for the RouteLens Android install page">

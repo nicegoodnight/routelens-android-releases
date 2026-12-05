@@ -10,7 +10,7 @@
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#系统要求)
 [![下载 APK](https://img.shields.io/badge/下载-Android_APK-1769E0)](https://github.com/nicegoodnight/routelens-android-releases/releases/latest/download/RouteLens.apk)
 
-**[立即下载 APK](https://github.com/nicegoodnight/routelens-android-releases/releases/latest/download/RouteLens.apk)** · **[手机安装页](https://nicegoodnight.github.io/routelens-android-releases/)** · [历史版本](https://github.com/nicegoodnight/routelens-android-releases/releases) · [问题反馈](https://github.com/nicegoodnight/routelens-android-releases/issues) · [English](README.en.md)
+**[64 位手机本站下载](https://nicegoodnight.github.io/routelens-android-releases/downloads/RouteLens-0.1.1-arm64-v8a.apk)** · **[GitHub 通用 APK](https://github.com/nicegoodnight/routelens-android-releases/releases/latest/download/RouteLens.apk)** · **[手机安装页](https://nicegoodnight.github.io/routelens-android-releases/)** · [历史版本](https://github.com/nicegoodnight/routelens-android-releases/releases) · [问题反馈](https://github.com/nicegoodnight/routelens-android-releases/issues) · [English](README.en.md)
 
 > 当前为 0.1.1 开发预览版。路镜是连接工具，需要自行准备可用节点或订阅；下载安装包不包含免费线路或服务套餐。本仓库用于 Android 安装包分发与使用说明，不是完整应用源码仓库。
 
@@ -32,6 +32,8 @@
 电脑上查看本页时，可用 Android 手机扫码打开安装页：
 
 <img src="assets/install-qr.png" width="200" height="200" alt="扫码打开路镜 Android 安装页">
+
+若 GitHub 下载显示 Forbidden 或连接中断，可使用 [64 位手机版本站下载](https://nicegoodnight.github.io/routelens-android-releases/downloads/RouteLens-0.1.1-arm64-v8a.apk) 或 [32 位旧手机版本站下载](https://nicegoodnight.github.io/routelens-android-releases/downloads/RouteLens-0.1.1-armeabi-v7a.apk)，与官方 0.1.1 同签名。本站也可能受网络影响，不保证所有网络可达。
 
 1. 用 Android 手机浏览器打开 [手机安装页](https://nicegoodnight.github.io/routelens-android-releases/)，或点击 [直接下载 RouteLens.apk](https://github.com/nicegoodnight/routelens-android-releases/releases/latest/download/RouteLens.apk)。
 2. 下载完成后打开 APK；如系统提示，在设置中允许当前浏览器或文件管理器“安装未知应用”。

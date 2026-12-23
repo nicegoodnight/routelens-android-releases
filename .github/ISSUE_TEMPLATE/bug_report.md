@@ -12,7 +12,7 @@ Do not post subscription URLs, credentials, API keys, payment details or unredac
 **设备与版本 / Device and version**
 - 手机 / Device:
 - Android 版本 / Android version:
-- 路镜版本与构建号 / RouteLens version and build:
+- 轻渡版本与构建号 / QINGDU version and build:
 - 节点协议（仅协议名）/ Protocol name only:
 
 **复现步骤 / Steps to reproduce**

@@ -60,4 +60,4 @@ This is an APK distribution repository, not the complete application source repo
 
 ## Update 2.0.0
 
-Public name changes to QINGDU. The home, node, service and settings screens are redesigned, with a connection console, selected-node card actions, optional onboarding, light and dark themes, and in-app update checks from GitHub. Package name, signing key and `RouteLens.apk` filename stay the same so official older installs can upgrade in place. Android 8.0+, bring your own nodes or subscription.
+This 2.0.0 build retunes Settings list and detail-page spacing and type sizes to the grouped-card layout. Option rows keep a 48dp touch target. Package name, signing key and `RouteLens.apk` filename stay the same so official older installs can upgrade in place. Android 8.0+, bring your own nodes or subscription.

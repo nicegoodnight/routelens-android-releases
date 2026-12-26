@@ -60,4 +60,4 @@ This is an APK distribution repository, not the complete application source repo
 
 ## Update 2.0.0
 
-This 2.0.0 build retunes Settings list and detail-page spacing and type sizes to the grouped-card layout. Option rows keep a 48dp touch target. Package name, signing key and `RouteLens.apk` filename stay the same so official older installs can upgrade in place. Android 8.0+, bring your own nodes or subscription.
+This 2.0.0 build reloads the running VPN after a subscription refresh when the selected node changes, keeps Taobao and Alipay on the direct path in rule mode, and resets connections if the domestic path fails while the proxy path is still healthy. Package name, signing key and `RouteLens.apk` filename stay the same so official older installs can upgrade in place. Reconnect the VPN after upgrading. Android 8.0+, bring your own nodes or subscription.
